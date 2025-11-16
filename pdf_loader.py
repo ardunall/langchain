@@ -54,7 +54,7 @@ class PDFProcessor:
         print(f"✓ {len(chunks)} chunk oluşturuldu")
         return chunks
     
-    def process_pdfs(self, directory_path: str = "."):
+    def process_pdfs(self, directory_path: str = "./data"):
         """PDF'leri yükle ve işle"""
         documents = self.load_all_pdfs(directory_path)
         chunks = self.split_documents(documents)

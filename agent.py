@@ -51,20 +51,29 @@ class PDFAgent:
         except Exception as e:
             return f"Arama hatası: {str(e)}"
     
-    def get_document_info(self) -> str:
+    def get_document_info(self, query: str = "") -> str:
         """Döküman bilgilerini getir"""
         try:
-            # PDF dosyalarını listele
-            pdf_files = [f for f in os.listdir('.') if f.endswith('.pdf')]
+            data_dir = "./data"
             
-            info = "Mevcut PDF Dökümanlar:\n\n"
+            if not os.path.exists(data_dir):
+                return "❌ 'data' klasörü bulunamadı!"
+            
+            # PDF dosyalarını listele
+            pdf_files = [f for f in os.listdir(data_dir) if f.endswith('.pdf')]
+            
+            if not pdf_files:
+                return "❌ data/ klasöründe hiç PDF bulunamadı!"
+            
+            info = f"📄 Mevcut PDF Dökümanlar ({len(pdf_files)} adet):\n\n"
             for i, pdf in enumerate(pdf_files, 1):
-                size = os.path.getsize(pdf) / 1024  # KB
+                pdf_path = os.path.join(data_dir, pdf)
+                size = os.path.getsize(pdf_path) / 1024  # KB
                 info += f"{i}. {pdf} (Boyut: {size:.2f} KB)\n"
             
             return info
         except Exception as e:
-            return f"Bilgi alma hatası: {str(e)}"
+            return f"❌ Bilgi alma hatası: {str(e)}"
     
     def summarize_topic(self, topic: str) -> str:
         """Belirli bir konu hakkında özet çıkar"""

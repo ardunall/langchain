@@ -14,7 +14,7 @@ print("="*80 + "\n")
 # 1. PDF'leri yükle
 print("📄 ADIM 1: PDF'ler yükleniyor...")
 processor = PDFProcessor(chunk_size=1000, chunk_overlap=200)
-chunks = processor.process_pdfs(".")
+chunks = processor.process_pdfs("./data")
 
 # 2. Vector store oluştur
 print("\n🗄️  ADIM 2: Vector store oluşturuluyor...")

@@ -23,23 +23,23 @@ if not vectorstore:
 
 print("✓ Database yüklendi\n")
 
-retriever = vs_manager.get_retriever(k=2)
+retriever = vs_manager.get_retriever(k=5)
 
 print("🔗 RAG Chain oluşturuluyor (QA mode)...")
 rag = RAGChain(retriever, model_name="llama3.2:3b")
 print("✓ Hazır!\n")
 
 print("="*60)
-print("💬 İNTERAKTİF SOHBET (QA Mode + Kaynaklar)")
+print("İNTERAKTİF SOHBET (QA Mode + Kaynaklar)")
 print("="*60)
 print("Çıkmak için: 'q' veya 'quit'\n")
 
 # Özel chat döngüsü - Kaynakları gösterir
 while True:
-    question = input("👤 Siz: ").strip()
+    question = input("Siz: ").strip()
     
     if question.lower() in ['quit', 'exit', 'q']:
-        print("👋 Görüşmek üzere!")
+        print("Görüşmek üzere!")
         break
     
     if not question:
@@ -48,11 +48,11 @@ while True:
     try:
         response = rag.query(question, chain_type="qa")
         
-        print(f"\n🤖 AI: {response['answer']}")
+        print(f"\n AI: {response['answer']}")
         
         # KAYNAKLAR GÖSTER
         if response.get('source_documents'):
-            print(f"\n📚 KAYNAK DÖKÜMANLAR:")
+            print(f"\n KAYNAK DÖKÜMANLAR:")
             print("-"*60)
             for i, doc in enumerate(response['source_documents'], 1):
                 source = doc.metadata.get('source', 'Bilinmiyor')
@@ -64,6 +64,6 @@ while True:
         print()
         
     except Exception as e:
-        print(f"❌ Hata: {e}\n")
+        print(f"Hata: {e}\n")
 
-print("\n✅ Sohbet sona erdi!\n")
+print("\n Sohbet sona erdi!\n")

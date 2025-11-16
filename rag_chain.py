@@ -28,7 +28,7 @@ class RAGChain:
         self.chat_history = []
         
         # LLM oluştur
-        print(f"🤖 LLM başlatılıyor: {model_name}")
+        print(f"LLM başlatılıyor: {model_name}")
         self.llm = ChatOllama(
             model=model_name,
             temperature=temperature,
@@ -140,13 +140,13 @@ Bağlam:
     def print_response(self, response):
         """Response'u güzel bir formatta yazdır"""
         print("\n" + "="*80)
-        print("🎯 CEVAP:")
+        print("CEVAP:")
         print("="*80)
         print(response["answer"])
         
         if response.get("source_documents"):
             print("\n" + "="*80)
-            print("📚 KAYNAK DÖKÜMANLAR:")
+            print("KAYNAK DÖKÜMANLAR:")
             print("="*80)
             for i, doc in enumerate(response["source_documents"][:3]):
                 source = doc.metadata.get("source", "Bilinmiyor")
@@ -158,11 +158,11 @@ Bağlam:
     
     def chat(self, chain_type: str = "conversational"):
         """İnteraktif chat modu"""
-        print("\n🤖 RAG Chat Sistemi Başlatıldı!")
+        print("\n RAG Chat Sistemi Başlatıldı!")
         print("Çıkmak için 'quit', 'exit' veya 'q' yazın\n")
         
         while True:
-            question = input("👤 Siz: ").strip()
+            question = input("Siz: ").strip()
             
             if question.lower() in ['quit', 'exit', 'q']:
                 print("👋 Görüşmek üzere!")
@@ -173,10 +173,10 @@ Bağlam:
             
             try:
                 response = self.query(question, chain_type=chain_type)
-                print(f"\n🤖 AI: {response['answer']}\n")
+                print(f"\n AI: {response['answer']}\n")
                 
             except Exception as e:
-                print(f"❌ Hata: {e}\n")
+                print(f"Hata: {e}\n")
 
 
 if __name__ == "__main__":
